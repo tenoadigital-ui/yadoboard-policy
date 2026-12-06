@@ -113,32 +113,32 @@
 
   <main>
     <section id="ja" class="card">
-      <div class="meta">最終更新日：2026年12月5日 ／ 対象アプリ：宿ボード（パッケージ名：<code>jp.tenoa.yadoboard</code>）</div>
+      <div class="meta">最終更新日：2026年12月6日 ／ 対象アプリ：宿ボード（パッケージ名：<code>jp.tenoa.yadoboard</code>）</div>
 
       <p>本プライバシーポリシーは、宿泊施設向け客室清掃共有アプリ「宿ボード（YadoBoard）」（以下「本アプリ」）における利用者情報の取り扱いについて定めるものです。</p>
 
       <div class="highlight">
-        <strong>基本方針（館内ローカル完結）：</strong><br />
-        本アプリは初期設定において<strong>館内Wi-Fiおよび端末内ストレージのみ</strong>で動作し、開発者のサーバーや外部クラウドへ利用者データを送信しません。広告表示や行動トラッキングも行いません。
+        <strong>基本方針（完全館内ローカル完結）：</strong><br />
+        本アプリは<strong>館内Wi-Fiおよび端末内ストレージのみ</strong>で動作し、開発者のサーバーや外部クラウドへ利用者データを一切送信しません。広告表示や行動トラッキングも行いません。
       </div>
 
       <h2>1. 取り扱う情報と保存場所</h2>
       <ul>
         <li><strong>施設・客室・清掃情報</strong>：施設名、客室番号・名称、清掃ステータス、人数・布団数、アレルギー配慮メモ、特記メモ、スタッフ表示名（苗字等）。</li>
         <li><strong>忘れ物・破損・備品補充の報告データ</strong>：報告メモおよび任意で撮影・添付された写真。</li>
-        <li><strong>認証・セキュリティ情報</strong>：管理者PIN（ハッシュ化して保存）、館内Wi-Fi同期用の暗号化鍵・端末セッショントークン。</li>
+        <li><strong>認証・セキュリティ情報</strong>：管理者PINおよびリカバリーコード（いずれもハッシュ化して保存）、館内Wi-Fi同期用の暗号化鍵・端末別セッショントークン・参加申請の一時情報。</li>
       </ul>
-      <p>これらのデータは<strong>すべて利用者の端末内（および館内Wi-Fi親機端末内）にのみ保存</strong>されます。館内Wi-Fi同期通信はペイロード暗号化および端末別トークン認証で保護されます。</p>
+      <p>これらのデータは<strong>すべて利用者の端末内（および館内Wi-Fi親機端末内）にのみ保存</strong>されます。館内Wi-Fi同期通信はペイロード暗号化、端末別トークン認証、および役割に応じたアクセス制御で保護されます。</p>
 
-      <h2>2. 任意のクラウド同期機能について</h2>
-      <p>クラウド同期機能は初期設定でオフ（無効）です。利用者が設定画面から任意にクラウド同期を有効化した場合に限り、Google Firebase（Firebase Authentication 匿名認証、Cloud Firestore、Cloud Storage）を利用して、同じ施設コードに所属する端末間で施設データ・報告写真を同期します。氏名・メールアドレス・電話番号などの個人識別情報の登録は不要です。</p>
+      <h2>2. 外部クラウドとの通信について</h2>
+      <p>本アプリは Firebase 等の外部クラウドサービスを一切組み込んでいません。すべての施設データ・報告写真の同期は同一の館内Wi-Fiネットワーク内のみで完結し、氏名・メールアドレス・電話番号などの個人識別情報の登録も不要です。</p>
 
       <h2>3. アプリ権限の利用目的</h2>
       <ul>
         <li><strong>カメラ（CAMERA）</strong>：招待QRコードの読み取り、および忘れ物・破損・備品補充報告への写真添付のためにのみ使用します。QRコードの解析は端末内（ML Kit オンデバイス）で完結します。</li>
-        <li><strong>生体認証（顔認証・指紋認証）</strong>：管理者機能（設定変更・本日の準備等）のロック解除のために Android OS 標準の Biometric API を利用します。本アプリが顔・指紋データ自体を取得・保存・外部送信することは一切ありません。</li>
-        <li><strong>ネットワーク・Wi-Fi・フォアグラウンドサービス（INTERNET / ACCESS_WIFI_STATE / FOREGROUND_SERVICE_DATA_SYNC 等）</strong>：同一館内Wi-Fi上のスタッフ端末やフロントPCブラウザと清掃状況をリアルタイム同期するために使用します。</li>
-        <li><strong>通知（POST_NOTIFICATIONS）</strong>：親機端末で館内Wi-Fi同期サーバーが稼働中であることをステータスバーに表示するために使用します。</li>
+        <li><strong>生体認証（顔認証・指紋認証）</strong>：リーダー・フロント端末において管理者機能（設定変更・本日の準備等）のロック解除を行うために Android OS 標準の Biometric API を利用します（清掃スタッフ端末では無効です）。本アプリが顔・指紋データ自体を取得・保存・外部送信することは一切ありません。</li>
+        <li><strong>ネットワーク・Wi-Fi・フォアグラウンドサービス（INTERNET / ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE / FOREGROUND_SERVICE_DATA_SYNC / WAKE_LOCK 等）</strong>：同一館内Wi-Fi上のスタッフ端末やフロントPCブラウザと清掃状況をリアルタイム同期するために使用します。</li>
+        <li><strong>通知（POST_NOTIFICATIONS）</strong>：親機端末で館内Wi-Fi同期サーバーが稼働中であることをステータスバーに表示するため、およびリーダー端末でスタッフの参加申請を受信した際の通知（通知からの承認・却下操作を含む）のために使用します。</li>
       </ul>
 
       <h2>4. 第三者提供・広告・解析ツール</h2>
@@ -147,7 +147,8 @@
       <h2>5. データの保持・削除方法</h2>
       <ul>
         <li><strong>報告写真の削除</strong>：アプリ内の「翌日リセット」で「対応済み報告の整理」を実行すると、該当する端末内写真ファイルが削除されます。</li>
-        <li><strong>施設データの完全初期化</strong>：アプリ内の「設定 ＞ 施設を初期化して最初から作り直す」から、端末内の全データ・写真・同期トークンを削除できます。</li>
+        <li><strong>ボードからの離脱（清掃スタッフ等の子機端末）</strong>：アプリ内の「設定 ＞ このボードから離脱する」から、端末内の施設データおよび同期トークンを消去して初期画面へ戻すことができます。</li>
+        <li><strong>施設データの完全初期化（リーダー・フロント端末）</strong>：アプリ内の「設定 ＞ 最初から施設を作り直す（初期化）」から、端末内の全データ・写真・同期トークン・暗号化鍵を削除・無効化できます。</li>
         <li><strong>アンインストール</strong>：本アプリを端末からアンインストールすると、端末内のアプリ領域に保存された全データが削除されます（OSのクラウド自動バックアップは無効化しています）。</li>
       </ul>
 
@@ -163,21 +164,20 @@
     </section>
 
     <section id="en" class="card">
-      <div class="meta">Last updated: December 5, 2026 / App: YadoBoard (<code>jp.tenoa.yadoboard</code>)</div>
+      <div class="meta">Last updated: December 6, 2026 / App: YadoBoard (<code>jp.tenoa.yadoboard</code>)</div>
       <h2>Privacy Policy (English Summary)</h2>
-      <p><strong>YadoBoard</strong> is a local Wi-Fi housekeeping board app designed for small inns and ryokans.</p>
+      <p><strong>YadoBoard</strong> is a 100% local Wi-Fi housekeeping board app designed for small inns and ryokans.</p>
       <ul>
-        <li><strong>Local-First by Default:</strong> By default, all facility data, room statuses, staff display names, and report photos are stored strictly on-device and synced only over your local Wi-Fi network with payload encryption and per-device session tokens. No personal data is sent to the developer.</li>
-        <li><strong>Optional Cloud Sync:</strong> Cloud sync is disabled by default. Only if explicitly enabled by the user, Google Firebase (Anonymous Auth, Cloud Firestore, Cloud Storage) is used to sync facility data across authorized devices.</li>
+        <li><strong>Strictly Local &amp; LAN Only:</strong> All facility data, room statuses, staff display names, and report photos are stored strictly on-device and synced only over your local Wi-Fi network with payload encryption, per-device session tokens, and role-based access control. No external cloud services (such as Firebase) are included, and no personal data is sent to the developer.</li>
         <li><strong>Permissions Used:</strong>
           <ul>
             <li><em>Camera:</em> Used solely to scan local invite QR codes (processed on-device) and capture optional lost-item/damage report photos.</li>
-            <li><em>Biometrics:</em> Uses Android's standard Biometric API for local admin lock. Biometric data is never accessed or stored by the app.</li>
-            <li><em>Wi-Fi / Foreground Service / Notifications:</em> Used to run the local LAN sync host and display its active status notification.</li>
+            <li><em>Biometrics:</em> Uses Android's standard Biometric API for local admin unlock on leader/front-desk devices only. Biometric data is never accessed, stored, or transmitted by the app.</li>
+            <li><em>Wi-Fi / Foreground Service / Notifications:</em> Used to run the local LAN sync host, display its active status notification, and notify leader devices of incoming staff join requests.</li>
           </ul>
         </li>
         <li><strong>No Ads or Tracking:</strong> The app contains no third-party advertising SDKs or behavioral tracking.</li>
-        <li><strong>Data Deletion:</strong> Users can erase all local facility data, photos, and tokens anytime via <em>Settings &gt; Reset Facility</em>, or by uninstalling the app (Android cloud auto-backup is disabled).</li>
+        <li><strong>Data Deletion:</strong> Cleaners can clear local data via <em>Settings &gt; Leave This Board</em>; leaders can erase all facility data, photos, tokens, and keys via <em>Settings &gt; Start Over / Reset Facility</em>; or users can uninstall the app (Android cloud auto-backup is disabled).</li>
         <li><strong>Contact:</strong> 宮﨑亮槙 / <a href="mailto:tenoa.digital@gmail.com">tenoa.digital@gmail.com</a></li>
       </ul>
     </section>
